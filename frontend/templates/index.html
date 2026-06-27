@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pollr</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- ── Nav ───────────────────────────────────────────────── -->
+<nav id="navbar" class="hidden">
+  <div class="nav-brand">
+    <span class="brand-icon">◎</span> Pollr
+  </div>
+  <div class="nav-tabs">
+    <button class="tab active" data-page="dashboard">Dashboard</button>
+    <button class="tab" data-page="vote">Vote</button>
+    <button class="tab" data-page="create">Create poll</button>
+    <button class="tab" data-page="analytics">Analytics</button>
+  </div>
+  <div class="nav-user">
+    <div class="avatar" id="nav-avatar">?</div>
+    <span id="nav-username"></span>
+    <button class="btn-ghost small" id="logout-btn">Sign out</button>
+  </div>
+</nav>
+
+<!-- ── Auth screen ────────────────────────────────────────── -->
+<div id="auth-screen" class="auth-screen">
+  <div class="auth-card">
+    <h1>Pollr</h1>
+    <p class="auth-sub">Create polls. Collect votes. See results.</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login">Sign in</button>
+      <button class="auth-tab" id="tab-register">Register</button>
+    </div>
+
+    <form id="login-form">
+      <label>Email<input type="email" id="login-email" required /></label>
+      <label>Password<input type="password" id="login-password" required /></label>
+      <button type="submit" class="btn-primary full">Sign in</button>
+      <p class="auth-error hidden" id="login-error"></p>
+    </form>
+
+    <form id="register-form" class="hidden">
+      <label>Username<input type="text" id="reg-username" minlength="3" required /></label>
+      <label>Email<input type="email" id="reg-email" required /></label>
+      <label>Password<input type="password" id="reg-password" minlength="8" required /></label>
+      <button type="submit" class="btn-primary full">Create account</button>
+      <p class="auth-error hidden" id="reg-error"></p>
+    </form>
+  </div>
+</div>
+
+<!-- ── App ────────────────────────────────────────────────── -->
+<main id="app" class="hidden">
+
+  <!-- Dashboard -->
+  <section id="page-dashboard" class="page active">
+    <div class="page-header">
+      <h2>Your polls</h2>
+      <button class="btn-primary" id="new-poll-btn">+ New poll</button>
+    </div>
+    <div class="metrics" id="metrics"></div>
+    <div class="polls-grid" id="polls-grid"></div>
+  </section>
+
+  <!-- Vote -->
+  <section id="page-vote" class="page">
+    <div class="poll-view">
+      <button class="back-btn" id="back-btn">← All polls</button>
+      <div id="vote-content"></div>
+    </div>
+  </section>
+
+  <!-- Create -->
+  <section id="page-create" class="page">
+    <div class="page-header"><h2>New poll</h2></div>
+    <form class="create-form" id="create-form">
+      <label>Question
+        <input type="text" id="c-question" placeholder="What should we build next?" required />
+      </label>
+      <label>Options</label>
+      <div id="options-editor"></div>
+      <button type="button" class="btn-link" id="add-option-btn">+ Add option</button>
+      <div class="form-row">
+        <label>Closes on<input type="date" id="c-closes" /></label>
+        <label>Visibility
+          <select id="c-visibility">
+            <option value="public">Public</option>
+            <option value="team">Team only</option>
+            <option value="private">Private link</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Publish poll</button>
+        <button type="button" class="btn-ghost" id="cancel-create">Cancel</button>
+      </div>
+      <p class="auth-error hidden" id="create-error"></p>
+    </form>
+  </section>
+
+  <!-- Analytics -->
+  <section id="page-analytics" class="page">
+    <div class="page-header">
+      <h2>Analytics</h2>
+      <select id="analytics-select"></select>
+    </div>
+    <div class="analytics-grid" id="analytics-grid"></div>
+  </section>
+
+</main>
+
+<div class="toast hidden" id="toast"></div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
